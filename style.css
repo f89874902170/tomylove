@@ -1,0 +1,198 @@
+:root {
+    --primary-color: #6a0572;
+    --secondary-color: #ea0599;
+    --accent-color: #9a0f98;
+    --background-color: #000000;
+    --text-color: #ffffff;
+}
+
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+.neon-header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color), var(--primary-color));
+    background-size: 300% 100%;
+    animation: neonGlow 5s ease infinite;
+    box-shadow: 0 0 10px rgba(234, 5, 153, 0.8), 0 0 20px rgba(154, 15, 152, 0.6), 0 0 30px rgba(106, 5, 114, 0.4);
+}
+
+.neon-header h1 {
+    margin: 0;
+    font-size: 2.5em;
+    color: var(--text-color);
+    text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #fff, 0 0 20px var(--secondary-color), 0 0 30px var(--secondary-color), 0 0 40px var(--secondary-color), 0 0 50px var(--secondary-color), 0 0 60px var(--secondary-color);
+}
+
+.container {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.animated-banner {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 50%, var(--accent-color) 100%);
+    color: var(--text-color);
+    padding: 60px 30px;
+    border-radius: 15px;
+    margin-bottom: 50px;
+    opacity: 0;
+    transform: translateY(50px);
+    animation: fadeInUp 1.5s ease-out forwards;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease-in-out;
+}
+
+.animated-banner:hover {
+    transform: translateY(-5px) scale(1.02);
+}
+
+.banner-text p {
+    font-size: 1.8em;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.anniversary-section, .upcoming-anniversary-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.anniversary-card {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid var(--secondary-color);
+    border-radius: 10px;
+    padding: 30px;
+    text-align: center;
+    opacity: 0;
+    transform: scale(0.8);
+    animation: fadeInUp 1s ease-out forwards;
+    box-shadow: 0 0 20px rgba(234, 5, 153, 0.5);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.anniversary-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(234, 5, 153, 0.8), 0 0 40px rgba(154, 15, 152, 0.6);
+}
+
+.anniversary-label {
+    font-size: 1.2em;
+    color: var(--accent-color);
+    display: block;
+    margin-bottom: 10px;
+}
+
+.anniversary-count {
+    font-size: 3em;
+    font-weight: bold;
+    color: var(--secondary-color);
+    display: block;
+    text-shadow: 0 0 10px rgba(234, 5, 153, 0.7);
+}
+
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 80px;
+    font-size: 1.1em;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.bottom-right-image {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
+}
+
+.bottom-right-image img {
+    width: 200px;
+    height: 280px;
+    cursor: pointer;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.bottom-right-image img:hover {
+    transform: scale(1.1);
+}
+
+@keyframes neonGlow {
+    0% { background-position: 0%; }
+    50% { background-position: 100%; }
+    100% { background-position: 0%; }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .neon-header h1 {
+        font-size: 1.8em;
+    }
+    .animated-banner {
+        padding: 40px 20px;
+    }
+    .banner-text p {
+        font-size: 1.5em;
+    }
+    .anniversary-section {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+    .anniversary-card {
+        padding: 20px;
+    }
+    .anniversary-label {
+        font-size: 1.1em;
+    }
+    .anniversary-count {
+        font-size: 2.5em;
+    }
+    .bottom-right-image img {
+        width: 200px;
+        height: 250px;
+    }
+}
+
+@media (max-width: 480px) {
+    .neon-header h1 {
+        font-size: 1.5em;
+    }   
+    .banner-text p {
+        font-size: 1.3em;
+    }
+    .anniversary-card {
+        width: 85%;
+        margin: 15px auto;
+    }
+    .anniversary-count {
+        font-size: 2em;
+    }
+    .bottom-right-image img {
+        width: 150px;
+        height: 200px;
+    }
+}
+.days-until {
+    display: block;
+    margin-top: 8px;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 1rem;
+}

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>кошкомужу</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="neon-header">
+        <h1>Люблю тебя уже кажется целую жизнь, а если точнее..</h1>
+    </header>
+
+    <main class="container">
+
+        <section class="anniversary-section">
+            <div class="anniversary-card">
+                <span class="anniversary-label">Мы встречаемся:</span>
+                <span id="dating-anniversary" class="anniversary-count">0</span>
+                <span class="anniversary-label">дней</span>
+            </div>
+
+            <div class="anniversary-card">
+                <span class="anniversary-label">Мы знакомы:</span>
+                <span id="acquaintance-anniversary" class="anniversary-count">0</span>
+                <span class="anniversary-label">дней</span>
+            </div>
+        </section>
+
+        <section class="upcoming-anniversary-section">
+            <div class="anniversary-card">
+                <span class="anniversary-label">Следующая годовщина встречи:</span>
+                <span id="next-dating-anniversary" class="anniversary-count">...</span>
+                <span id="days-until-dating" class="days-until">...</span>
+            </div>
+
+            <div class="anniversary-card">
+                <span class="anniversary-label">Следующая годовщина знакомства:</span>
+                <span id="next-acquaintance-anniversary" class="anniversary-count">...</span>
+                <span id="days-until-acquaintance" class="days-until">...</span>
+            </div>
+            
+        </section>
+                <section class="animated-banner">
+            <div class="banner-text">
+                <p>Просто хочу еще раз напомнить о том, насколько мне дорога каждая минута, проведенная с тобой. Ежедневно просыпаясь, первой моей мыслью становится то, как же чудесно было повстречать тебя. Каждую ночь перед сном я мысленно — и не только — благодарю тебя за каждую мимолетную улыбку в течение дня, за возможность расслабиться, за шанс поверить еще раз и довериться, за обретенную веру, надежду и любовь. Я невероятно счастлива тому, что именно ты — моя семья, и хочу, чтобы ты знал, как много для меня значишь. Раз уж я ежедневно радуюсь твоему присутствию в моей жизни, хочу, чтобы ты наглядно видел, сколько дней моей жизни ты осветил собой. Каждый день, даже когда мы не рядом, ты был в моем сердце, памяти и душе. Пусть тебе будет наглядно видно, как же ты мне важен. Ну и ближайшая круглая дата тоже полезна: ты же у меня уже дед, как говорится, моя шифоньерная моль, а я похитительница твоей пенсии, лучших лет жизни и сердца. Всё равносильно и заслуженно.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <br><br><br>
+        <p>а вообще, ты милашка, любовь моя</p>
+        <p>&copy;Ecaterina Chetverg, 2026</p>
+    </footer>
+
+    <div class="bottom-right-image">
+        <img id="changeable-image" src="img.png" alt="тут картинка где прям мы">
+    </div>
+
+    <script>
+        const DAY_MS = 24 * 60 * 60 * 1000;
+
+        function localDate(year, month, day) {
+            return new Date(year, month - 1, day);
+        }
+
+        function parseISODate(dateString) {
+            const parts = dateString.split('-').map(Number);
+            return localDate(parts[0], parts[1], parts[2]);
+        }
+
+        function todayAtMidnight() {
+            const now = new Date();
+            return localDate(now.getFullYear(), now.getMonth() + 1, now.getDate());
+        }
+
+        function calculateDaysSince(startDateString, today) {
+            const startDate = parseISODate(startDateString);
+            return Math.max(0, Math.round((today - startDate) / DAY_MS));
+        }
+
+        function getNextAnniversary(startDateString, today) {
+            const startDate = parseISODate(startDateString);
+
+            if (today < startDate) {
+                return startDate;
+            }
+
+            const yearsElapsed = today.getFullYear() - startDate.getFullYear();
+            let nextDate = localDate(
+                startDate.getFullYear() + yearsElapsed,
+                startDate.getMonth() + 1,
+                startDate.getDate()
+            );
+
+            if (nextDate <= today) {
+                nextDate = localDate(
+                    startDate.getFullYear() + yearsElapsed + 1,
+                    startDate.getMonth() + 1,
+                    startDate.getDate()
+                );
+            }
+
+            return nextDate;
+        }
+
+        function formatDate(date) {
+            const day = String(date.getDate()).padStart(2, '0');
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const year = date.getFullYear();
+
+            return day + '.' + month + '.' + year;
+        }
+
+        function daysUntil(date, today) {
+            return Math.max(0, Math.round((date - today) / DAY_MS));
+        }
+
+        function dayWord(number) {
+            const lastTwo = number % 100;
+            const last = number % 10;
+
+            if (lastTwo >= 11 && lastTwo <= 14) return 'дней';
+            if (last === 1) return 'день';
+            if (last >= 2 && last <= 4) return 'дня';
+            return 'дней';
+        }
+
+        function showAnniversary(startDateString, dateElementId, daysElementId, today) {
+            const date = getNextAnniversary(startDateString, today);
+            const remainingDays = daysUntil(date, today);
+
+            document.getElementById(dateElementId).textContent = formatDate(date);
+            document.getElementById(daysElementId).textContent =
+                'Через ' + remainingDays + ' ' + dayWord(remainingDays);
+        }
+
+        const today = todayAtMidnight();
+        const datingStartDate = '2026-08-21';
+        const acquaintanceStartDate = '2020-03-08';
+
+        document.getElementById('dating-anniversary').textContent =
+            calculateDaysSince(datingStartDate, today);
+
+        document.getElementById('acquaintance-anniversary').textContent =
+            calculateDaysSince(acquaintanceStartDate, today);
+
+        showAnniversary(
+            datingStartDate,
+            'next-dating-anniversary',
+            'days-until-dating',
+            today
+        );
+
+        showAnniversary(
+            acquaintanceStartDate,
+            'next-acquaintance-anniversary',
+            'days-until-acquaintance',
+            today
+        );
+
+        const changeableImage = document.getElementById('changeable-image');
+
+        changeableImage.addEventListener('click', function() {
+            const firstImageIsShown = this.getAttribute('src') === 'img.png';
+            this.setAttribute('src', firstImageIsShown ? 'img2.png' : 'img.png');
+            this.alt = firstImageIsShown ? 'ну мы прям' : 'ну мы ну мы';
+        });
+    </script>
+</body>
+</html>
