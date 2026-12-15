@@ -47,6 +47,14 @@
                 <p>Просто хочу еще раз напомнить о том, насколько мне дорога каждая минута, проведенная с тобой. Ежедневно просыпаясь, первой моей мыслью становится то, как же чудесно было повстречать тебя. Каждую ночь перед сном я мысленно — и не только — благодарю тебя за каждую мимолетную улыбку в течение дня, за возможность расслабиться, за шанс поверить еще раз и довериться, за обретенную веру, надежду и любовь. Я невероятно счастлива тому, что именно ты — моя семья, и хочу, чтобы ты знал, как много для меня значишь. Раз уж я ежедневно радуюсь твоему присутствию в моей жизни, хочу, чтобы ты наглядно видел, сколько дней моей жизни ты осветил собой. Каждый день, даже когда мы не рядом, ты был в моем сердце, памяти и душе. Пусть тебе будет наглядно видно, как же ты мне важен. Ну и ближайшая круглая дата тоже полезна: ты же у меня уже дед, как говорится, моя шифоньерная моль, а я похитительница твоей пенсии, лучших лет жизни и сердца. Всё равносильно и заслуженно.</p>
             </div>
         </section>
+
+        <div class="image-cell">
+    <img id="rotating-image" src="1.png" alt="Картинка">
+    <a id="download-image" href="1.png" download="1.png">
+        Скачать картинку
+    </a>
+</div>
+
     </main>
 
     <footer>
@@ -168,6 +176,34 @@
             this.setAttribute('src', firstImageIsShown ? 'img2.png' : 'img.png');
             this.alt = firstImageIsShown ? 'ну мы прям' : 'ну мы ну мы';
         });
+
+            const imageElement = document.getElementById('rotating-image');
+    const downloadLink = document.getElementById('download-image');
+
+    const totalImages = 20;
+    const storageKey = 'imageRotationStartTime';
+    const interval = 48 * 60 * 60 * 1000;
+
+    let startTime = Number(localStorage.getItem(storageKey));
+
+    if (!startTime) {
+        startTime = Date.now();
+        localStorage.setItem(storageKey, String(startTime));
+    }
+
+    function updateImage() {
+        const periodsPassed = Math.floor((Date.now() - startTime) / interval);
+        const imageNumber = (periodsPassed % totalImages) + 1;
+        const imagePath = `${imageNumber}.png`;
+
+        imageElement.src = imagePath;
+        imageElement.alt = `Картинка ${imageNumber}`;
+        downloadLink.href = imagePath;
+        downloadLink.download = `${imageNumber}.png`;
+    }
+
+    updateImage();
+    setInterval(updateImage, 60 * 1000);
     </script>
 </body>
 </html>
